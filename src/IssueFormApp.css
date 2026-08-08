@@ -1,0 +1,272 @@
+/*
+ * IssueFormApp 样式
+ *
+ * 说明：官方 @a2ui/react 的 basicCatalog 组件在发布包中把 CSS Module 对象置空
+ * (Button_default = {} 等)，组件结构样式依赖消费者自行补全。运行时只会通过
+ * document.adoptedStyleSheets 注入主题 CSS 变量（--a2ui-*）。
+ * 因此这里在 .ifa__surface 容器内，按组件实际渲染的 DOM 结构（标准 HTML 元素
+ * + 字面量类名 chip/selected）补全表单样式，并覆写部分主题变量。
+ */
+
+.ifa {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+.ifa__header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.ifa__header h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+}
+.ifa__subtitle {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.ifa__body {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 860px) {
+  .ifa__body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ifa__panel {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px;
+}
+.ifa__panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  margin-bottom: 12px;
+}
+.ifa__side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ===== A2UI surface 渲染区 ===== */
+.ifa__surface {
+  --a2ui-color-primary: #2563eb;
+  --a2ui-color-primary-hover: #1d4ed8;
+  --a2ui-color-on-primary: #ffffff;
+  --a2ui-color-border: #d1d5db;
+  --a2ui-spacing-m: 12px;
+  min-height: 320px;
+}
+/* Column 根容器（内联 flex）补充内边距与间距 */
+.ifa__surface > div {
+  padding: 8px 4px;
+  gap: 18px;
+}
+
+/* 标题 Text（渲染为 div > h2） */
+.ifa__surface h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* 标签（TextField / ChoicePicker 的 label / strong） */
+.ifa__surface label,
+.ifa__surface strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+/* 文本输入框 / 多行文本 */
+.ifa__surface input[type='text'],
+.ifa__surface input[type='password'],
+.ifa__surface textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #111827;
+  background: #fff;
+  border: 1px solid var(--a2ui-color-border);
+  border-radius: 8px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.ifa__surface input[type='text']:focus,
+.ifa__surface input[type='password']:focus,
+.ifa__surface textarea:focus {
+  border-color: var(--a2ui-color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+.ifa__surface textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* ChoicePicker 的 chips 容器（渲染为 div，内含多个 button.chip） */
+.ifa__surface .chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 16px;
+  margin: 2px 6px 2px 0;
+  font-size: 13px;
+  font-family: inherit;
+  color: #374151;
+  background: #fff;
+  border: 1px solid var(--a2ui-color-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.ifa__surface .chip:hover {
+  border-color: var(--a2ui-color-primary);
+  color: var(--a2ui-color-primary);
+}
+.ifa__surface .chip.selected {
+  color: var(--a2ui-color-on-primary);
+  background: var(--a2ui-color-primary);
+  border-color: var(--a2ui-color-primary);
+}
+
+/* 提交按钮（非 chip 的 button） */
+.ifa__surface button:not(.chip) {
+  align-self: flex-start;
+  padding: 11px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--a2ui-color-on-primary);
+  background: var(--a2ui-color-primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.ifa__surface button:not(.chip):hover {
+  background: var(--a2ui-color-primary-hover);
+}
+/* 按钮内文本包装 div 去除多余样式 */
+.ifa__surface button:not(.chip) > div {
+  display: inline;
+}
+
+/* ===== 提交结果 ===== */
+.ifa__empty {
+  color: #9ca3af;
+  font-size: 13px;
+  padding: 18px 0;
+  text-align: center;
+}
+.ifa__result {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ifa__result-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ifa__result-key {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+}
+.ifa__result-val {
+  font-size: 14px;
+  color: #111827;
+  background: #f9fafb;
+  border: 1px solid #f3f4f6;
+  border-radius: 6px;
+  padding: 9px 11px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.ifa__reset {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3730a3;
+  background: #e0e7ff;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.ifa__reset:hover {
+  opacity: 0.85;
+}
+
+/* ===== 协议 JSON ===== */
+.ifa__json-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.ifa__tabs {
+  display: inline-flex;
+  background: #f3f4f6;
+  border-radius: 8px;
+  padding: 2px;
+}
+.ifa__tab {
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #6b7280;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.ifa__tab--active {
+  background: #fff;
+  color: #2563eb;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.ifa__json-section {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7280;
+  margin: 4px 2px 6px;
+}
+.ifa__json {
+  margin: 0 0 12px;
+  padding: 12px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  overflow: auto;
+  max-height: 320px;
+}
+
+.ifa__footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.6;
+}

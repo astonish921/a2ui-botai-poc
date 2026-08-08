@@ -1,0 +1,7 @@
+node_modules
+dist
+logs
+*.local
+.env
+.env.*
+a2ui.config.json

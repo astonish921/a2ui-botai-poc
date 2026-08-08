@@ -1,0 +1,535 @@
+.lc {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 头部 */
+.lc__header {
+  margin-bottom: 14px;
+}
+.lc__header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lc__header h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+.lc__subtitle {
+  margin: 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+/* A2UI 开关 */
+.lc__toggles {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+  padding-top: 4px;
+}
+.lc__toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.lc__toggle--sm .lc__toggle-switch {
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+}
+.lc__toggle--sm .lc__toggle-knob {
+  width: 14px;
+  height: 14px;
+}
+.lc__toggle--sm.lc__toggle--on .lc__toggle-knob {
+  transform: translateX(16px);
+}
+.lc__toggle--sm .lc__toggle-label {
+  font-size: 12px;
+}
+.lc__toggle--sm .lc__toggle-status {
+  font-size: 11px;
+  min-width: 48px;
+}
+.lc__toggle-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+.lc__toggle-switch {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  border-radius: 12px;
+  background: #d1d5db;
+  transition: background .2s;
+  cursor: pointer;
+  outline: none;
+}
+.lc__toggle--on .lc__toggle-switch {
+  background: #3b82f6;
+}
+.lc__toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.2);
+  transition: transform .2s;
+}
+.lc__toggle--on .lc__toggle-knob {
+  transform: translateX(18px);
+}
+.lc__toggle-status {
+  font-size: 12px;
+  color: #6b7280;
+  min-width: 56px;
+}
+/* 普通对话文本 */
+.lc__chat-text {
+  padding: 12px 0;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #1f2937;
+}
+.lc__warn {
+  margin-top: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  border-radius: 8px;
+  text-align: left;
+}
+.lc__warn code {
+  background: rgba(0, 0, 0, 0.06);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* 示例问题 */
+.lc__samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  justify-content: center;
+}
+.lc__sample {
+  padding: 7px 12px;
+  font-size: 12px;
+  font-family: inherit;
+  color: #3730a3;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.lc__sample:hover:not(:disabled) {
+  background: #e0e7ff;
+}
+.lc__sample:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 回答列表（可滚动） */
+.lc__answers {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.lc__placeholder {
+  margin: auto;
+  color: #9ca3af;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* 单条回答 */
+.lc__answer {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.lc__question {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 10px 14px;
+  background: #f9fafb;
+  border-bottom: 1px solid #f3f4f6;
+}
+.lc__role {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: #2563eb;
+  padding: 2px 7px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.lc__qtext {
+  font-size: 14px;
+  color: #111827;
+  word-break: break-word;
+}
+
+.lc__render {
+  padding: 16px;
+}
+.lc__loading {
+  color: #9ca3af;
+  font-size: 14px;
+  text-align: center;
+  padding: 12px 0;
+}
+.lc__error {
+  color: #991b1b;
+}
+.lc__error-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.lc__error-detail {
+  margin: 0;
+  padding: 10px;
+  font-size: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* A2UI surface 渲染区样式兜底（官方包 CSS Module 在发布时被置空） */
+.lc__surface {
+  --a2ui-color-primary: #2563eb;
+  --a2ui-color-primary-hover: #1d4ed8;
+  --a2ui-color-on-primary: #ffffff;
+  --a2ui-color-border: #d1d5db;
+}
+.lc__surface > div {
+  gap: 14px;
+}
+.lc__surface h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+.lc__surface h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+}
+.lc__surface h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #1f2937;
+}
+.lc__surface p,
+.lc__surface span,
+.lc__surface div {
+  line-height: 1.6;
+}
+.lc__surface label,
+.lc__surface strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+.lc__surface input[type='text'],
+.lc__surface input[type='password'],
+.lc__surface textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #111827;
+  background: #fff;
+  border: 1px solid var(--a2ui-color-border);
+  border-radius: 8px;
+  box-sizing: border-box;
+  outline: none;
+}
+.lc__surface input:focus,
+.lc__surface textarea:focus {
+  border-color: var(--a2ui-color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+.lc__surface textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+.lc__surface .chip {
+  display: inline-flex;
+  padding: 7px 16px;
+  margin: 2px 6px 2px 0;
+  font-size: 13px;
+  font-family: inherit;
+  color: #374151;
+  background: #fff;
+  border: 1px solid var(--a2ui-color-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.lc__surface .chip:hover {
+  border-color: var(--a2ui-color-primary);
+  color: var(--a2ui-color-primary);
+}
+.lc__surface .chip.selected {
+  color: var(--a2ui-color-on-primary);
+  background: var(--a2ui-color-primary);
+  border-color: var(--a2ui-color-primary);
+}
+.lc__surface button:not(.chip) {
+  align-self: flex-start;
+  padding: 11px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--a2ui-color-on-primary);
+  background: var(--a2ui-color-primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.lc__surface button:not(.chip):hover {
+  background: var(--a2ui-color-primary-hover);
+}
+.lc__surface img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+.lc__surface hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  width: 100%;
+}
+
+/* Slider 进度条样式 */
+.lc__surface input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: #e5e7eb;
+  outline: none;
+  margin: 6px 0;
+}
+.lc__surface input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--a2ui-color-primary, #2563eb);
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+.lc__surface input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--a2ui-color-primary, #2563eb);
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* ═══ 自定义图表组件样式（PieChart / ProgressRing）═══ */
+.a2ui-chart-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+}
+.a2ui-chart-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+.a2ui-pie-chart,
+.a2ui-progress-ring {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.a2ui-pie-hole,
+.a2ui-ring-hole {
+  width: 58%;
+  height: 58%;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.a2ui-ring-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1f2937;
+}
+.a2ui-pie-hole span {
+  font-size: 18px;
+  font-weight: 600;
+  color: #6b7280;
+}
+.a2ui-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  justify-content: center;
+}
+.a2ui-chart-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: #4b5563;
+}
+.a2ui-chart-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* 按钮事件回传 */
+.lc__action {
+  margin: 0 16px 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 8px;
+}
+.lc__action code {
+  background: rgba(0, 0, 0, 0.06);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.lc__action-json {
+  margin: 8px 0 0;
+  padding: 8px;
+  font-size: 11.5px;
+  background: #064e3b;
+  color: #d1fae5;
+  border-radius: 6px;
+  overflow: auto;
+}
+
+/* 卡片 + JSON 的外层包裹 */
+.lc__answer-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 原始 JSON 切换（在卡片外部，独立块） */
+.lc__raw {
+  margin: 0;
+}
+.lc__raw-toggle {
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  padding: 9px 12px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+.lc__raw-toggle:hover {
+  background: #dbeafe;
+}
+.lc__raw-json {
+  margin: 8px 0 0;
+  padding: 12px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 输入栏 */
+.lc__inputbar {
+  display: flex;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+  margin-top: 8px;
+}
+.lc__input {
+  flex: 1;
+  padding: 12px 14px;
+  font-size: 15px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  outline: none;
+}
+.lc__input:focus {
+  border-color: #2563eb;
+}
+.lc__input:disabled {
+  background: #f9fafb;
+  cursor: not-allowed;
+}
+.lc__send {
+  padding: 0 24px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: #2563eb;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.lc__send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

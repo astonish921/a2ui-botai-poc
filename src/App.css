@@ -1,0 +1,252 @@
+.app {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+/* 头部 */
+.app__header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.app__header h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+}
+.app__subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* 流程示意 */
+.app__flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+.flow-step {
+  background: #eef2ff;
+  color: #3730a3;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+.flow-arrow {
+  color: var(--muted);
+}
+
+/* 输入栏 */
+.app__inputbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.app__input {
+  flex: 1;
+  padding: 12px 14px;
+  font-size: 15px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.app__input:focus {
+  border-color: var(--primary);
+}
+.app__send {
+  padding: 0 22px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.app__send:hover {
+  opacity: 0.9;
+}
+
+/* 主体两栏 */
+.app__body {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 820px) {
+  .app__body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.app__panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+.app__panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.app__render {
+  min-height: 160px;
+}
+.app__side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 协议 JSON */
+.app__toggle {
+  width: 100%;
+  padding: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  background: #eff6ff;
+  border: 1px dashed #bfdbfe;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.app__json {
+  margin: 10px 0 0;
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  overflow: auto;
+  max-height: 320px;
+}
+
+/* 日志 */
+.app__logs {
+  font-size: 12px;
+  line-height: 1.7;
+  font-family: 'Consolas', 'Menlo', monospace;
+}
+.app__log-line {
+  color: #334155;
+}
+.app__log-empty {
+  color: var(--muted);
+}
+
+/* 页脚 */
+.app__footer {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ===== A2UI 组件渲染样式（白名单组件） ===== */
+.a2ui-empty {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.a2ui-card {
+  border-radius: 10px;
+  padding: 16px;
+}
+.a2ui-card__title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #111827;
+}
+.a2ui-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.a2ui-text {
+  margin: 0;
+}
+.a2ui-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.a2ui-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.a2ui-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+.a2ui-input {
+  padding: 9px 11px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  outline: none;
+}
+
+.a2ui-btn {
+  align-self: flex-start;
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.a2ui-btn:hover {
+  opacity: 0.88;
+}
+.a2ui-btn--primary {
+  background: var(--primary);
+  color: #fff;
+}
+.a2ui-btn--secondary {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.a2ui-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a2ui-datablock {
+  border-top: 1px dashed var(--border);
+  padding-top: 8px;
+}
+.a2ui-datablock__key {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.a2ui-datablock__val {
+  font-size: 14px;
+}
+.a2ui-datablock__list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+.a2ui-unknown {
+  font-size: 12px;
+  color: #dc2626;
+}

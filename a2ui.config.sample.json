@@ -1,0 +1,7 @@
+{
+  "baseURL": "",
+  "apiKey": "",
+  "model": "",
+  "temperature": 0.2,
+  "requestPath": "/chat/completions"
+}
